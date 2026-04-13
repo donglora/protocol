@@ -156,7 +156,7 @@ impl RadioConfig {
 
 /// Host → firmware commands.
 #[allow(clippy::large_enum_variant)]
-#[derive(Debug, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum Command {
     Ping,
     GetConfig,
@@ -220,7 +220,7 @@ impl Command {
 
 /// Firmware → host responses.
 #[allow(clippy::large_enum_variant)]
-#[derive(Debug, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum Response {
     Pong,
     Config(RadioConfig),
