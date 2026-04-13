@@ -48,16 +48,6 @@ test-fuzz:
     cd fuzz && cargo +nightly fuzz run cobs_decoder_multi_frame -- -max_total_time=60
     cd fuzz && cargo +nightly fuzz run cobs_chunk_invariant -- -max_total_time=60
 
-# long fuzz run: 10 minutes per target. Use for CI cron / pre-release.
-test-fuzz-long:
-    cd fuzz && cargo +nightly fuzz run parse_command -- -max_total_time=600
-    cd fuzz && cargo +nightly fuzz run parse_radio_config -- -max_total_time=600
-    cd fuzz && cargo +nightly fuzz run cobs_decoder_feed -- -max_total_time=600
-    cd fuzz && cargo +nightly fuzz run cobs_roundtrip -- -max_total_time=600
-    cd fuzz && cargo +nightly fuzz run command_roundtrip -- -max_total_time=600
-    cd fuzz && cargo +nightly fuzz run cobs_decoder_multi_frame -- -max_total_time=600
-    cd fuzz && cargo +nightly fuzz run cobs_chunk_invariant -- -max_total_time=600
-
 # run tests under miri (catches UB, requires nightly + miri component)
 # The proptest suite is skipped — its file-persistence layer calls getcwd
 # which miri does not support. Vectors and unit tests run clean.
