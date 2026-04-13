@@ -5,6 +5,8 @@
 
 #![no_std]
 
+pub mod framing;
+
 use heapless::Vec;
 
 /// Maximum LoRa payload size in bytes.
