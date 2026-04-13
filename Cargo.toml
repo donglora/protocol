@@ -8,9 +8,20 @@ license = "MIT"
 description = "DongLoRa wire protocol types and COBS framing — shared between firmware and host crates"
 repository = "https://github.com/donglora/protocol"
 homepage = "https://github.com/donglora/protocol"
+documentation = "https://docs.rs/donglora-protocol"
+readme = "README.md"
 keywords = ["lora", "radio", "protocol", "no-std"]
 categories = ["embedded", "no-std", "encoding"]
-exclude = ["fuzz", ".jj"]
+exclude = [
+    ".github",
+    ".jj",
+    "deny.toml",
+    "fuzz",
+    "justfile",
+    "mise.toml",
+    "mutants.out",
+    "mutants.out.old",
+]
 
 [dependencies]
 heapless = "0.9"
