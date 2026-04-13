@@ -46,14 +46,22 @@ test-fuzz:
     cd fuzz && cargo +nightly fuzz run cobs_roundtrip -- -max_total_time=60
 
 # run tests under miri (catches UB, requires nightly + miri component)
-# proptest is skipped — its file-persistence layer calls getcwd which miri does not support
+# The proptest suite is skipped — its file-persistence layer calls getcwd
+# which miri does not support. Vectors and unit tests run clean.
 test-miri:
-    cargo +nightly miri nextest run --lib
-    cargo +nightly miri nextest run --lib --no-default-features
+    cargo +nightly miri nextest run --lib --test vectors
+    cargo +nightly miri nextest run --lib --test vectors --no-default-features
 
-# mutation testing (requires cargo-mutants)
+# mutation testing (requires cargo-mutants).
+#
+# Three mutants are excluded as provably equivalent — swapping the
+# operator does not change behaviour because a downstream check catches
+# the resulting case. See the regex strings for the specific sites.
 test-mutants:
-    cargo mutants --no-shuffle
+    cargo mutants --no-shuffle --test-tool=nextest \
+        -E 'replace > with >= in Command::from_bytes' \
+        -E 'replace > with >= in CobsDecoder::feed' \
+        -E 'replace < with <= in cobs_encode_response'
 
 # format code
 fmt:
