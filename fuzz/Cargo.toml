@@ -49,3 +49,24 @@ path = "fuzz_targets/cobs_roundtrip.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "command_roundtrip"
+path = "fuzz_targets/command_roundtrip.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cobs_decoder_multi_frame"
+path = "fuzz_targets/cobs_decoder_multi_frame.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cobs_chunk_invariant"
+path = "fuzz_targets/cobs_chunk_invariant.rs"
+test = false
+doc = false
+bench = false
