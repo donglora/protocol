@@ -1,0 +1,6 @@
+[tools]
+rust = "1.94"
+"cargo:cargo-deny" = "latest"
+"cargo:cargo-fuzz" = "latest"
+"cargo:cargo-mutants" = "latest"
+"cargo:cargo-nextest" = "latest"

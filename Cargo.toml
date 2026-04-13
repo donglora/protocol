@@ -29,6 +29,12 @@ std = []
 [dev-dependencies]
 proptest = "1"
 
+[package.metadata.docs.rs]
+all-features = true
+
+[lints.rust]
+unsafe_code = "forbid"
+
 [lints.clippy]
 unwrap_used = "deny"
 expect_used = "deny"
