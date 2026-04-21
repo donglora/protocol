@@ -23,6 +23,13 @@ features = ["std"]
 members = ["."]
 
 [[bin]]
+name = "decoder_feed"
+path = "fuzz_targets/decoder_feed.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "parse_command"
 path = "fuzz_targets/parse_command.rs"
 test = false
@@ -30,43 +37,22 @@ doc = false
 bench = false
 
 [[bin]]
-name = "parse_radio_config"
-path = "fuzz_targets/parse_radio_config.rs"
+name = "parse_device_message"
+path = "fuzz_targets/parse_device_message.rs"
 test = false
 doc = false
 bench = false
 
 [[bin]]
-name = "cobs_decoder_feed"
-path = "fuzz_targets/cobs_decoder_feed.rs"
+name = "frame_roundtrip"
+path = "fuzz_targets/frame_roundtrip.rs"
 test = false
 doc = false
 bench = false
 
 [[bin]]
-name = "cobs_roundtrip"
-path = "fuzz_targets/cobs_roundtrip.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "command_roundtrip"
-path = "fuzz_targets/command_roundtrip.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "cobs_decoder_multi_frame"
-path = "fuzz_targets/cobs_decoder_multi_frame.rs"
-test = false
-doc = false
-bench = false
-
-[[bin]]
-name = "cobs_chunk_invariant"
-path = "fuzz_targets/cobs_chunk_invariant.rs"
+name = "lora_config_roundtrip"
+path = "fuzz_targets/lora_config_roundtrip.rs"
 test = false
 doc = false
 bench = false

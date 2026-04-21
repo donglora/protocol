@@ -1,14 +1,20 @@
-//! `Command::from_bytes` must never panic on arbitrary input.
-//!
-//! Any accepted command must also respect the heapless payload bound.
+//! `Command::parse` must never panic on arbitrary `(type_id, payload)`
+//! input. Accepted commands must respect the OTA payload bound.
 
 #![no_main]
 
-use donglora_protocol::{Command, MAX_PAYLOAD};
+use arbitrary::Arbitrary;
+use donglora_protocol::{Command, MAX_OTA_PAYLOAD};
 use libfuzzer_sys::fuzz_target;
 
-fuzz_target!(|data: &[u8]| {
-    if let Some(Command::Transmit { payload, .. }) = Command::from_bytes(data) {
-        assert!(payload.len() <= MAX_PAYLOAD);
+#[derive(Debug, Arbitrary)]
+struct Input<'a> {
+    type_id: u8,
+    payload: &'a [u8],
+}
+
+fuzz_target!(|input: Input| {
+    if let Ok(Command::Tx { data, .. }) = Command::parse(input.type_id, input.payload) {
+        assert!(data.len() <= MAX_OTA_PAYLOAD);
     }
 });
