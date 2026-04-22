@@ -1,6 +1,6 @@
 # donglora-protocol
 
-[![CI](https://github.com/donglora/protocol/actions/workflows/ci.yml/badge.svg)](https://github.com/donglora/protocol/actions/workflows/ci.yml)
+[![CI](https://github.com/donglora/protocol-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/donglora/protocol-rs/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/donglora-protocol.svg)](https://crates.io/crates/donglora-protocol)
 [![Docs.rs](https://docs.rs/donglora-protocol/badge.svg)](https://docs.rs/donglora-protocol)
 
@@ -10,7 +10,7 @@ zero-alloc, fixed-width little-endian. See [`PROTOCOL.md`][protocol-md]
 in this repo for the normative DongLoRa Protocol v2 specification.
 
 [DongLoRa]: https://github.com/donglora
-[protocol-md]: https://github.com/donglora/protocol/blob/main/PROTOCOL.md
+[protocol-md]: https://github.com/donglora/protocol-rs/blob/main/PROTOCOL.md
 
 ## Install
 
